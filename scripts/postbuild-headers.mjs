@@ -43,3 +43,25 @@ const headers = rules.map(([match, lines]) => [match, ...lines.map((line) => `  
 
 await fs.writeFile(output, `${headers}\n`);
 console.log(`Generated _headers with ${rules.length} wildcard rules for ${posts.length} posts`);
+
+// xmit header values cannot use captured path segments, so every page gets its own rule.
+const quote = (value) => JSON.stringify(value);
+const escape = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const header = (on, name, value) => `[[headers]]\non = ${quote(on)}\nname = ${quote(name)}\nvalue = ${quote(value)}\n`;
+
+const xmlFiles = (await fs.readdir(path.join(ROOT, "_site"))).filter((file) => file.endsWith(".xml"));
+const toml = [
+  ...xmlFiles.map((file) => header(`^/${escape(file)}$`, "Link", `<${SITE_URL}/${file}>; rel="canonical"`)),
+  ...posts.map((post) => {
+    const url = post.url.endsWith("/") ? post.url : `${post.url}/`;
+    const links = [
+      `<${SITE_URL}${url}metadata.json>; rel="describedby"; type="application/ld+json"; profile="https://schema.org/"`,
+      `<${SITE_URL}${url}>; rel="cite-as"`,
+      `<https://schema.org/PodcastEpisode>; rel="type"`,
+    ].join(", ");
+    return header(`^${escape(url)}$`, "Link", links);
+  }),
+  header("metadata\\.json$", "Content-Type", "application/ld+json"),
+].join("\n");
+
+await fs.writeFile(path.join(ROOT, "_site", "xmit.toml"), toml);
