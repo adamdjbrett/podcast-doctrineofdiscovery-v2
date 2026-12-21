@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "clean": "rm -rf _site",
-    "dev": "buildawesome --serve",
+    "dev": "buildawesome --serve --port=8080",
     "build": "npm run clean && buildawesome && npm run generate:postbuild && pagefind --site _site",
     "generate:postbuild": "node scripts/postbuild-citations.mjs && node scripts/postbuild-podcast-feed.mjs && node scripts/postbuild-headers.mjs",
     "check:assets": "node scripts/check-assets.mjs",

@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <?xml-stylesheet href="https://rss.buzzsprout.com/styles.xsl" type="text/xsl"?>
 <rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:podcast="https://podcastindex.org/namespace/1.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:psc="http://podlove.org/simple-chapters" xmlns:atom="http://www.w3.org/2005/Atom">
+<script xmlns="http://www.w3.org/1999/xhtml" src="https://www.buzzsprout.com/vendor/xslt-polyfill/xslt-polyfill-1.0.33.min.js" charset="utf-8"></script>
 <channel>
   <atom:link href="https://rss.buzzsprout.com/1926214.rss" rel="self" type="application/rss+xml" />
   <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" xmlns="http://www.w3.org/2005/Atom" />
   <title>Mapping the Doctrine of Discovery</title>
 
-  <lastBuildDate>Wed, 05 Aug 2026 06:01:15 -0400</lastBuildDate>
+  <lastBuildDate>Sat, 28 Nov 2026 17:02:13 -0500</lastBuildDate>
   <link>https://podcast.doctrineofdiscovery.org/</link>
   <language>en-us</language>
   <copyright>© 2026 Mapping the Doctrine of Discovery Podcast presented by Indigenous Values Initiative and American Indian Law Alliance </copyright>
@@ -14,6 +15,9 @@
   <podcast:funding url="https://paypal.me/indigenousvalues">Support this Podcast</podcast:funding>
   <podcast:guid>34631f7b-6950-5c4b-9a96-950b741828c5</podcast:guid>
   <podcast:txt purpose="verify">info@indigenousvalues.org</podcast:txt>
+<podcast:podroll>
+    <podcast:remoteItem feedGuid="9b5206e1-7ddf-5780-a901-bfaad18d7e3b" feedUrl="https://rss.buzzsprout.com/2667694.rss" />
+  </podcast:podroll>
   <itunes:author>The Doctrine of Discovery Project</itunes:author>
   <itunes:type>episodic</itunes:type>
   <itunes:explicit>false</itunes:explicit>
